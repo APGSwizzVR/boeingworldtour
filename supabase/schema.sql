@@ -1,0 +1,13 @@
+create extension if not exists pgcrypto;
+create table if not exists public.country_progress(country_code text primary key,status text not null default 'todo' check(status in ('todo','planned','completed')),airport_icao text,airport_name text,updated_at timestamptz not null default now());
+create table if not exists public.flights(id uuid primary key default gen_random_uuid(),flight_number text,aircraft text,origin_icao text not null,origin_name text,destination_icao text not null,destination_name text,route text,status text not null default 'planned' check(status in ('planned','live','completed')),latitude double precision,longitude double precision,altitude_ft integer,groundspeed_kt integer,created_at timestamptz not null default now(),updated_at timestamptz not null default now());
+create table if not exists public.fundraising(id integer primary key default 1 check(id=1),total_cents integer not null default 0,goal_cents integer not null default 500000,updated_at timestamptz not null default now());
+insert into public.fundraising(id,total_cents,goal_cents) values(1,0,500000) on conflict(id) do nothing;
+alter table public.country_progress enable row level security;alter table public.flights enable row level security;alter table public.fundraising enable row level security;
+create policy "Public can read country progress" on public.country_progress for select using(true);
+create policy "Pilot can manage country progress" on public.country_progress for all using((auth.jwt()->>'email')='randommonke71@gmail.com') with check((auth.jwt()->>'email')='randommonke71@gmail.com');
+create policy "Public can read flights" on public.flights for select using(true);
+create policy "Pilot can manage flights" on public.flights for all using((auth.jwt()->>'email')='randommonke71@gmail.com') with check((auth.jwt()->>'email')='randommonke71@gmail.com');
+create policy "Public can read fundraising" on public.fundraising for select using(true);
+create policy "Pilot can update fundraising" on public.fundraising for update using((auth.jwt()->>'email')='randommonke71@gmail.com') with check((auth.jwt()->>'email')='randommonke71@gmail.com');
+alter publication supabase_realtime add table public.country_progress;alter publication supabase_realtime add table public.flights;alter publication supabase_realtime add table public.fundraising;
