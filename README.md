@@ -26,4 +26,4 @@ Passenger view is public. Pilot controls are displayed only when the authenticat
 - Fundraising totals currently update in Supabase Realtime. Buy Me a Coffee payment-to-total automation requires a supported webhook/automation integration or an admin reconciliation process; the donation button itself links to the configured page.
 
 ## Important destination note
-The checklist contains the 193 UN member states plus Palestine. Vatican City is excluded. Country airport selections are deliberately left unset until a runway suitable for the chosen Boeing type is verified. Do not treat every country as Boeing-accessible until that airport/runway review is complete.
+The initial country checklist is based on the 193 UN member states, excluding Vatican City, Andorra, Liechtenstein, Monaco, San Marino and Palestine because they do not currently provide a usable runway for this challenge. Country airport selections are deliberately left unset until a runway suitable for the selected Boeing type is verified. Do not treat every listed country as Boeing-accessible until that airport/runway review is complete.
