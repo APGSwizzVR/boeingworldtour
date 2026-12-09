@@ -193,6 +193,6 @@ VE|Venezuela|South America
 VN|Vietnam|Asia
 YE|Yemen|Asia
 ZM|Zambia|Africa
-ZW|Zimbabwe|Africa`.trim().split('\\n').map(line=>line.split('|') as [string,string,Region]);
+ZW|Zimbabwe|Africa`.trim().split('\n').map(line=>line.split('|') as [string,string,Region]);
 export const countries: Country[] = rows.map(([code,name,region])=>({code,name,region,airport:null,airportName:null}));
 export const regions: Region[] = ['Europe','Africa','Asia','North America','South America','Oceania'];
